@@ -1,0 +1,63 @@
+{
+  "name": "agent-baton",
+  "version": "0.1.0",
+  "description": "Zero-dependency, local-first session handoff bridge across Claude Code, OpenAI Codex, Antigravity, and Cursor. Pack git state, verified facts, dead-ends, and next steps into secret-redacted, token-budgeted handoff capsules — CLI, interactive timeline HTML, MCP server & Skill.",
+  "keywords": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "antigravity",
+    "ai-agents",
+    "session-handoff",
+    "context-management",
+    "mcp",
+    "model-context-protocol",
+    "git",
+    "cli",
+    "devtools"
+  ],
+  "homepage": "https://github.com/amu815/agent-baton#readme",
+  "bugs": {
+    "url": "https://github.com/amu815/agent-baton/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amu815/agent-baton.git"
+  },
+  "license": "MIT",
+  "author": "amu815",
+  "type": "module",
+  "bin": {
+    "agent-baton": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/test",
+    "!dist/test/**",
+    "skills",
+    "README.md",
+    "README.ja.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"import('fs').then(fs => fs.chmodSync('dist/cli.js', 0o755))\"",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "clean": "node -e \"import('fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
